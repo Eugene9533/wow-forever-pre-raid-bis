@@ -4,9 +4,9 @@
     const LS_FONT_SCALE = "preRaidFontScaleIndex";
 
     const SCALES = [
-        { label: "Обычный", value: 1.0 },
-        { label: "Крупный", value: 1.15 },
-        { label: "Очень крупный", value: 1.3 },
+        { label: "A мал.", value: 1.0 },
+        { label: "A ср.", value: 1.15 },
+        { label: "A круп.", value: 1.3 },
     ];
 
     function applyTheme(theme) {
@@ -17,8 +17,12 @@
     }
 
     function initTheme() {
-        const saved = localStorage.getItem(LS_THEME) || "light";
-        applyTheme(saved);
+        /* При первом запуске ключа нет — ставим тёмную.
+       Если пользователь ранее выбрал светлую — восстановим её. */
+        const saved = localStorage.getItem(LS_THEME);
+        const initial = saved === "light" || saved === "dark" ? saved : "dark";
+        applyTheme(initial);
+
         const btn = document.getElementById("themeToggle");
         if (btn) {
             btn.onclick = () => {
@@ -67,9 +71,6 @@
         window.addEventListener("resize", update);
     }
 
-    /* Когда панель роутов доходит до нижней кромки верхней шапки:
-     - body.route-joined (для фона/линии/тени шапки)
-     - контейнеру с карточками напрямую ставим padding-top: 50px */
     function initRouteJoin() {
         const topBar = document.getElementById("topBar");
         const partySticky = document.getElementById("partySticky");
