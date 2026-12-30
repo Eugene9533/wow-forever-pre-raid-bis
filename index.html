@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Raid BiS Планировщик — WoW: Forever</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  const whTooltips = {colorLinks: true, iconizeLinks: true, renameLinks: false};
+</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+</head>
+<body data-theme="light">
+
+<header id="topBar">
+  <div class="container">
+    <div class="header-top">
+      <div class="logo">Pre-Raid BiS <span>WoW: Forever</span></div>
+      <div class="header-controls">
+        <label class="font-scale" title="Масштаб текста">
+          <span class="font-scale-title">Масштаб:</span>
+          <span class="font-scale-options">
+            <input type="radio" name="fontScale" id="fs0" value="0" checked>
+            <label for="fs0"><span class="fs-a fs-a-0">A</span></label>
+            <input type="radio" name="fontScale" id="fs1" value="1">
+            <label for="fs1"><span class="fs-a fs-a-1">A</span></label>
+            <input type="radio" name="fontScale" id="fs2" value="2">
+            <label for="fs2"><span class="fs-a fs-a-2">A</span></label>
+          </span>
+        </label>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="gear-section">
+
+  <div class="class-sticky" id="classSticky">
+    <div class="container">
+      <div class="class-bar" id="classBar"></div>
+      <div class="spec-panel" id="specPanel">
+        <div class="spec-bar" id="specBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-head" id="tableHead">
+      <h2 id="tableTitle">Экипировка</h2>
+      <button class="btn btn-danger" id="resetBtn">Сбросить все отметки</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="check-cell">✓</th>
+            <th>Слот</th>
+            <th>Предметы (BiS / Альтернатива)</th>
+            <th>Подробный источник получения</th>
+            <th>Чары</th>
+          </tr>
+        </thead>
+        <tbody id="gearBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="route-section">
+  <div class="party-sticky" id="partySticky">
+    <div class="container">
+      <div class="section-head">
+        <h2>Совместный маршрут по подземельям</h2>
+      </div>
+      <div class="add-party" id="addPartyRow">
+        <select id="partyClassSelect"></select>
+        <select id="partySpecSelect"></select>
+        <button class="btn" id="addPartyBtn">+ Добавить в группу</button>
+      </div>
+      <div class="party-list" id="partyList"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="route-grid" id="routeGrid"></div>
+  </div>
+</section>
+
+<script src="js/dungeon_images.js"></script>
+<script src="js/enchant_links.js"></script>
+<script src="js/data.js"></script>
+<script src="js/gear.js"></script>
+<script src="js/party.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
