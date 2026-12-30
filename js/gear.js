@@ -120,6 +120,10 @@ const GearUI = (function () {
             cb.onchange = () => {
                 setDone(activeClass, activeSpec, slot.id, cb.checked);
                 tr.classList.toggle("done", cb.checked);
+                /* Перестроить роуты, если этот классоспек есть в группе */
+                if (typeof window.__onProgressChanged === "function") {
+                    window.__onProgressChanged();
+                }
             };
             tdCheck.appendChild(cb);
             tr.appendChild(tdCheck);
@@ -245,6 +249,9 @@ const GearUI = (function () {
         const spec = GEAR_DATA[activeClass].specs[activeSpec];
         spec.slots.forEach((s) => setDone(activeClass, activeSpec, s.id, false));
         renderTable();
+        if (typeof window.__onProgressChanged === "function") {
+            window.__onProgressChanged();
+        }
     }
 
     function init() {
@@ -255,6 +262,11 @@ const GearUI = (function () {
         renderTable();
         document.getElementById("resetBtn").onclick = resetCurrent;
     }
+
+    /* Экспорт проверки для party.js */
+    window.__isSlotDone = function (cls, spec, slotId) {
+        return isDone(cls, spec, slotId);
+    };
 
     return { init, renderTable };
 })();

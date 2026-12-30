@@ -114,6 +114,11 @@ const PartyUI = (function () {
             const clsData = GEAR_DATA[cls];
             const specData = clsData.specs[spec];
             specData.slots.forEach((slot) => {
+                /* Пропускаем слоты, отмеченные как полученные */
+                const isDone =
+                    typeof window.__isSlotDone === "function" ? window.__isSlotDone(cls, spec, slot.id) : false;
+                if (isDone) return;
+
                 const kinds = [];
                 kinds.push({ kind: "bis", item: slot.bis });
                 if (slot.alt && !sameItem(slot.bis, slot.alt)) {
@@ -130,6 +135,7 @@ const PartyUI = (function () {
                         color: clsData.color,
                         specName: specData.name,
                         slotName: slot.slot,
+                        slotId: slot.id,
                         itemName: item.name,
                         itemId: item.itemId,
                         source: item.source,
@@ -163,7 +169,8 @@ const PartyUI = (function () {
         if (dungeons.length === 0) {
             const note = document.createElement("div");
             note.className = "empty-note";
-            note.textContent = "Для выбранной группы пока нет подземелий с добычей.";
+            note.textContent =
+                "Для выбранной группы пока нет подземелий с добычей (либо всё уже отмечено как полученное).";
             grid.appendChild(note);
             return;
         }
@@ -300,6 +307,9 @@ const PartyUI = (function () {
         document.getElementById("addPartyBtn").onclick = addToParty;
         renderParty();
         renderRoutes();
+
+        /* Подписка на изменение прогресса: перерисовываем роуты */
+        window.__onProgressChanged = renderRoutes;
     }
 
     return { init, renderRoutes };

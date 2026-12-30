@@ -16,6 +16,9 @@
   --topbar-h: 58px;
 
   --sticky-bg: #ffffff;
+
+  /* Мягкий текст на цветных плашках */
+  --chip-text: #33303a;
 }
 [data-theme="dark"] {
   --bg: #241f2b;
@@ -31,6 +34,8 @@
   --green-bg: #2f3d2a;
 
   --sticky-bg: #3a3344;
+
+  --chip-text: #1e1b22;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -193,28 +198,28 @@ header#topBar .container {
 }
 .class-bar { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* Фон — цвет класса (inline). Текст тёмный, без text-shadow */
+/* Фон — цвет класса. Текст — мягкий тёмный (chip-text), без text-shadow */
 .class-btn {
-  border: 1px solid rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: var(--radius);
   padding: 10px 16px;
   cursor: pointer;
   font-weight: 700;
   font-size: .9rem;
-  color: #1f1a24 !important;
+  color: var(--chip-text) !important;
   text-shadow: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   transition: opacity .2s, transform .15s, box-shadow .2s;
 }
 .class-btn:hover { transform: translateY(-1px); }
 .class-btn.active {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 .class-btn[data-cls="priest"] {
-  color: #1f1a24 !important;
+  color: var(--chip-text) !important;
   text-shadow: none;
 }
 
@@ -338,22 +343,31 @@ body.route-joined #route-section .party-sticky + .container {
   padding: 14px; box-shadow: var(--shadow);
   border: 1px solid var(--border); margin-bottom: 20px;
 }
+
+/* Чипы пати — мягкий тёмный текст на цветном фоне */
 .party-chip {
   display: flex; align-items: center; gap: 8px;
   border-radius: 999px; padding: 6px 8px 6px 14px;
-  color: #fff; font-size: .84rem; font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0,0,0,.4);
+  font-size: .84rem; font-weight: 700;
+  color: var(--chip-text) !important;
+  text-shadow: none;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
-.party-chip[data-cls="priest"] { color: #2e2733 !important; text-shadow: none; }
+.party-chip[data-cls="priest"] {
+  color: var(--chip-text) !important;
+  text-shadow: none;
+}
 .party-chip .remove {
-  background: rgba(255,255,255,.3); border: none; color: #fff;
+  background: rgba(0, 0, 0, 0.14);
+  border: none;
+  color: var(--chip-text);
   width: 22px; height: 22px; border-radius: 50%;
   cursor: pointer; font-size: .9rem; line-height: 1;
   display: flex; align-items: center; justify-content: center;
 }
-.party-chip .remove:hover { background: rgba(255,255,255,.55); }
-.party-chip .remove.disabled { opacity: .3; cursor: not-allowed; pointer-events: none; }
-.party-chip[data-cls="priest"] .remove { color: #2e2733; background: rgba(0,0,0,.12); }
+.party-chip .remove:hover { background: rgba(0, 0, 0, 0.26); }
+.party-chip .remove.disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
 
 .route-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -368,12 +382,20 @@ body.route-joined #route-section .party-sticky + .container {
 .route-card h3 { font-size: 1.02rem; margin-bottom: 4px; }
 .route-zone { font-size: .78rem; color: var(--text-muted); margin-bottom: 10px; }
 .route-spec-block { margin-bottom: 10px; }
+
+/* Заголовки спеков в роутах — мягкий тёмный текст */
 .route-spec-title {
   font-size: .82rem; font-weight: 700; margin-bottom: 4px;
-  display: inline-block; padding: 2px 8px; border-radius: 6px; color: #fff;
-  text-shadow: 0 1px 2px rgba(0,0,0,.4);
+  display: inline-block; padding: 2px 8px; border-radius: 6px;
+  color: var(--chip-text) !important;
+  text-shadow: none;
+  border: 1px solid rgba(0, 0, 0, 0.12);
 }
-.route-spec-title[data-cls="priest"] { color: #2e2733 !important; text-shadow: none; }
+.route-spec-title[data-cls="priest"] {
+  color: var(--chip-text) !important;
+  text-shadow: none;
+}
+
 .route-item {
   font-size: .82rem; padding: 3px 0;
   border-bottom: 1px dashed var(--border);

@@ -1,5 +1,4 @@
-/* ==================== БАЗА ССЫЛОК НА ЧАРЫ ==================== */
-const ENCHANT_LINKS = {
+window.ENCHANT_LINKS = {
     "Арканум стойкости (+100 здоровья)": { type: "item", id: 11642 },
     "Арканум защиты (+1% уклонения)": { type: "item", id: 18331 },
     "Арканум стремительности (+1% скорости атаки)": { type: "item", id: 18330 },
@@ -40,10 +39,12 @@ const ENCHANT_LINKS = {
     "Прицел снайпера (+7 к урону дальнего боя)": { type: "item", id: 18283 },
 };
 
+/* Глобальные обёртки, чтобы gear.js работал без изменений */
+const ENCHANT_LINKS = window.ENCHANT_LINKS;
 function getEnchantUrl(enchantText) {
     if (!enchantText) return null;
     const key = enchantText.trim();
-    const entry = ENCHANT_LINKS[key];
+    const entry = window.ENCHANT_LINKS[key];
     if (!entry) return null;
     return entry.type === "spell"
         ? `https://www.wowhead.com/forever/ru/spell=${entry.id}`
