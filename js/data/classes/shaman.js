@@ -5,7 +5,7 @@ window.GEAR_CLASSES.shaman = {
     color: "#0070DE",
     specs: {
         ele: {
-            name: "Стихии (Элем — ДПС)",
+            name: "Стихии",
             slots: [
                 {
                     id: "head",
@@ -300,7 +300,7 @@ window.GEAR_CLASSES.shaman = {
         },
 
         enh: {
-            name: "Совершенствование (Энх — ДПС)",
+            name: "Совершенствование",
             slots: [
                 {
                     id: "head",
@@ -578,7 +578,7 @@ window.GEAR_CLASSES.shaman = {
         },
 
         resto: {
-            name: "Исцеление (Рестор — Хил)",
+            name: "Исцеление",
             slots: [
                 {
                     id: "head",

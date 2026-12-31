@@ -5,7 +5,7 @@ window.GEAR_CLASSES.rogue = {
     color: "#FFF569",
     specs: {
         combat: {
-            name: "Бой (Мечи — ДПС)",
+            name: "Бой",
             slots: [
                 {
                     id: "head",
@@ -300,7 +300,7 @@ window.GEAR_CLASSES.rogue = {
         },
 
         assassination: {
-            name: "Ликвидация (Кинжалы — ДПС)",
+            name: "Ликвидация",
             slots: [
                 {
                     id: "head",
@@ -595,7 +595,7 @@ window.GEAR_CLASSES.rogue = {
         },
 
         subtlety: {
-            name: "Скрытность (Subtlety — Кинжалы/PvP)",
+            name: "Скрытность",
             slots: [
                 {
                     id: "head",

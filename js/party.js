@@ -27,6 +27,26 @@ const PartyUI = (function () {
         localStorage.setItem(LS_PARTY, JSON.stringify(party));
     }
 
+    /* Читаемый цвет текста на фоне класса */
+    function readableTextOn(hex) {
+        if (!hex) return "#1f1a24";
+        const h = hex.replace("#", "");
+        const r = parseInt(h.substring(0, 2), 16);
+        const g = parseInt(h.substring(2, 4), 16);
+        const b = parseInt(h.substring(4, 6), 16);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum > 0.55 ? "#1f1a24" : "#f7f4fb";
+    }
+
+    /* Красим селект под выбранный класс (фон + читаемый текст) */
+    function styleSelect(sel, cls) {
+        if (!sel || !cls) return;
+        sel.style.background = cls.color;
+        sel.style.color = readableTextOn(cls.color);
+        sel.style.fontWeight = "700";
+        sel.style.borderColor = "rgba(0,0,0,0.2)";
+    }
+
     function fillClassSelect() {
         const sel = document.getElementById("partyClassSelect");
         sel.innerHTML = "";
@@ -34,20 +54,30 @@ const PartyUI = (function () {
             const o = document.createElement("option");
             o.value = k;
             o.textContent = cls.name;
+            o.style.background = cls.color;
+            o.style.color = readableTextOn(cls.color);
             sel.appendChild(o);
         });
+        styleSelect(sel, GEAR_DATA[sel.value]);
         fillSpecSelect();
     }
+
     function fillSpecSelect() {
         const clsKey = document.getElementById("partyClassSelect").value;
+        const cls = GEAR_DATA[clsKey];
         const sel = document.getElementById("partySpecSelect");
         sel.innerHTML = "";
-        Object.entries(GEAR_DATA[clsKey].specs).forEach(([k, spec]) => {
+        Object.entries(cls.specs).forEach(([k, spec]) => {
             const o = document.createElement("option");
             o.value = k;
             o.textContent = spec.name;
             sel.appendChild(o);
         });
+        /* сбрасываем возможную покраску селекта спека */
+        sel.style.background = "";
+        sel.style.color = "";
+        sel.style.fontWeight = "";
+        sel.style.borderColor = "";
     }
 
     function renderParty() {
@@ -147,9 +177,34 @@ const PartyUI = (function () {
         return map;
     }
 
+    /* Признак «дроп с босса/из подземелья», а не квест/крафт/аукцион/репутация */
+    function isBossDrop(entry) {
+        const src = (entry.source || "").toLowerCase();
+        if (!src) return false;
+
+        const exclude = [
+            "квест",
+            "ярмарк",
+            "аукцион",
+            "boe",
+            "кожевничество",
+            "портняжное",
+            "кузнечное",
+            "наложение чар",
+            "превознесение",
+            "репутаци",
+            "классовый квест",
+            "мировой",
+        ];
+        for (const w of exclude) {
+            if (src.includes(w)) return false;
+        }
+        return true;
+    }
+
     function findOverlaps(entries) {
         const byItem = {};
-        entries.forEach((e) => {
+        entries.filter(isBossDrop).forEach((e) => {
             const key = e.itemId ? "id:" + e.itemId : "name:" + e.itemName.toLowerCase();
             if (!byItem[key]) byItem[key] = { name: e.itemName, itemId: e.itemId, owners: new Set() };
             byItem[key].owners.add(e.clsName + ": " + e.specName);
@@ -303,7 +358,13 @@ const PartyUI = (function () {
     function init() {
         loadParty();
         fillClassSelect();
-        document.getElementById("partyClassSelect").onchange = fillSpecSelect;
+        document.getElementById("partyClassSelect").onchange = () => {
+            fillSpecSelect();
+            styleSelect(
+                document.getElementById("partyClassSelect"),
+                GEAR_DATA[document.getElementById("partyClassSelect").value],
+            );
+        };
         document.getElementById("addPartyBtn").onclick = addToParty;
         renderParty();
         renderRoutes();

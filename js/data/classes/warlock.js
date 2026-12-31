@@ -5,7 +5,7 @@ window.GEAR_CLASSES.warlock = {
     color: "#9482C9",
     specs: {
         affliction: {
-            name: "Колдовство (Affliction — ДПС)",
+            name: "Колдовство",
             slots: [
                 {
                     id: "head",
@@ -300,7 +300,7 @@ window.GEAR_CLASSES.warlock = {
         },
 
         demo: {
-            name: "Демонология (Demonology — ДПС)",
+            name: "Демонология",
             slots: [
                 {
                     id: "head",
@@ -595,7 +595,7 @@ window.GEAR_CLASSES.warlock = {
         },
 
         destruction: {
-            name: "Разрушение (Destruction — ДПС)",
+            name: "Разрушение",
             slots: [
                 {
                     id: "head",

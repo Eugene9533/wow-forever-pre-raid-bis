@@ -5,7 +5,7 @@ window.GEAR_CLASSES.hunter = {
     color: "#ABD473",
     specs: {
         mm: {
-            name: "Стрельба (MM — ДПС)",
+            name: "Стрельба",
             slots: [
                 {
                     id: "head",
@@ -283,7 +283,7 @@ window.GEAR_CLASSES.hunter = {
         },
 
         bm: {
-            name: "Повелитель зверей (BM — ДПС)",
+            name: "Повелитель зверей",
             slots: [
                 {
                     id: "head",
@@ -561,7 +561,7 @@ window.GEAR_CLASSES.hunter = {
         },
 
         surv: {
-            name: "Выживание (Survival — Ловкость)",
+            name: "Выживание",
             slots: [
                 {
                     id: "head",

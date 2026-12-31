@@ -57,6 +57,7 @@
         }
     }
 
+    /* Подгоняем --topbar-h под реальную высоту верхней панели */
     function initTopbarHeight() {
         const topBar = document.getElementById("topBar");
         if (!topBar) return;
@@ -67,10 +68,27 @@
                 document.documentElement.style.setProperty("--topbar-h", h + "px");
             }
         }
+
         update();
+
+        /* После загрузки картинки логотипа — пересчитать */
+        const logoImg = topBar.querySelector(".logo-img");
+        if (logoImg) {
+            if (logoImg.complete) update();
+            else logoImg.addEventListener("load", update);
+        }
+
+        /* Когда шапка меняет размер (шрифт, картинка, перенос строк) */
+        if (typeof ResizeObserver !== "undefined") {
+            new ResizeObserver(update).observe(topBar);
+        }
+
         window.addEventListener("resize", update);
     }
 
+    /* Когда панель роутов доходит до нижней кромки верхней шапки:
+     - body.route-joined (для фона/линии/тени шапки)
+     - контейнеру с карточками напрямую ставим padding-top: 50px */
     function initRouteJoin() {
         const topBar = document.getElementById("topBar");
         const partySticky = document.getElementById("partySticky");

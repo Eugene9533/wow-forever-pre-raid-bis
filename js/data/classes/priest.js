@@ -5,7 +5,7 @@ window.GEAR_CLASSES.priest = {
     color: "#FFFFFF",
     specs: {
         holy: {
-            name: "Свет (Хил)",
+            name: "Свет",
             slots: [
                 {
                     id: "head",
@@ -300,7 +300,7 @@ window.GEAR_CLASSES.priest = {
         },
 
         disc: {
-            name: "Послушание (Хил / Поддержка)",
+            name: "Послушание",
             slots: [
                 {
                     id: "head",
@@ -595,7 +595,7 @@ window.GEAR_CLASSES.priest = {
         },
 
         shadow: {
-            name: "Тьма (ШП — ДПС)",
+            name: "Тьма",
             slots: [
                 {
                     id: "head",

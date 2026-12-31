@@ -5,7 +5,7 @@ window.GEAR_CLASSES.warrior = {
     color: "#C79C6E",
     specs: {
         fury: {
-            name: "Неистовство / Оружие (ДПС)",
+            name: "Неистовство",
             slots: [
                 {
                     id: "head",
@@ -302,7 +302,7 @@ window.GEAR_CLASSES.warrior = {
         },
 
         arms: {
-            name: "Оружие (2H ДПС)",
+            name: "Оружие",
             slots: [
                 {
                     id: "head",
@@ -582,7 +582,7 @@ window.GEAR_CLASSES.warrior = {
         },
 
         prot: {
-            name: "Защита (Танк)",
+            name: "Защита",
             slots: [
                 {
                     id: "head",

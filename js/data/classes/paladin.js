@@ -5,7 +5,7 @@ window.GEAR_CLASSES.paladin = {
     color: "#F58CBA",
     specs: {
         holy: {
-            name: "Свет (Хил)",
+            name: "Свет",
             slots: [
                 {
                     id: "head",
@@ -300,7 +300,7 @@ window.GEAR_CLASSES.paladin = {
         },
 
         prot: {
-            name: "Защита (Танк)",
+            name: "Защита",
             slots: [
                 {
                     id: "head",
@@ -590,7 +590,7 @@ window.GEAR_CLASSES.paladin = {
         },
 
         retri: {
-            name: "Воздаяние (ДПС)",
+            name: "Воздаяние",
             slots: [
                 {
                     id: "head",
