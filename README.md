@@ -1,2 +1,2 @@
-# wow-forever-pre-raid-bis
+# wow-forever-bis
 Table of items for all classes in WoW Forever
