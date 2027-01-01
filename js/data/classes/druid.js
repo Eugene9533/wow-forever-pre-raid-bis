@@ -173,7 +173,7 @@ window.GEAR_CLASSES.druid = {
                     },
                     alt: {
                         name: "Покрытые пеплом сапоги",
-                        itemId: 13381,
+                        itemId: 18716,
                         source: "Стратхольм — Архивариус Галфорд",
                         dungeon: "Стратхольм",
                     },

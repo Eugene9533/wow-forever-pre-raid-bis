@@ -96,12 +96,6 @@ header#topBar .container {
   gap: 10px;
   line-height: 1;
 }
-.logo-img {
-  height: 40px;
-  object-fit: contain;
-  display: block;
-  flex: 0 0 44px;
-}
 .logo span {
   color: #e0c099;
   white-space: nowrap;
@@ -210,9 +204,60 @@ header#topBar .container {
   font-size: 16px;
   transition: background .3s;
 }
-.class-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.class-sticky .container {
+  position: relative;
+}
 
-/* Фон — цвет класса (inline). Текст — мягкий тёмный, без text-shadow */
+/* Ряд кнопок классов + место справа под переключатель Pre-Raid/Raid */
+.class-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-right: 190px;
+}
+
+/* ---------- Переключатель Pre-Raid / Raid ---------- */
+.mode-switch {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  padding: 3px;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.mode-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.06);
+}
+.mode-btn.active {
+  background: var(--text);
+  color: var(--bg);
+}
+.mode-btn:disabled {
+  color: var(--text-muted);
+  opacity: .7;
+  cursor: not-allowed;
+}
+[data-theme="dark"] .mode-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .class-btn {
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: var(--radius);
@@ -441,5 +486,10 @@ body.route-joined #route-section .party-sticky + .container {
   .fs-a-2 { font-size: 18px; }
   body.route-joined #route-section .party-sticky + .container { padding-top: 30px; }
   .logo { font-size: 1.4rem; }
-  .logo-img { width: 32px; height: 32px; flex: 0 0 32px; }
+  .class-bar { padding-right: 0; }
+  .mode-switch {
+    position: static;
+    transform: none;
+    margin-top: 8px;
+  }
 }

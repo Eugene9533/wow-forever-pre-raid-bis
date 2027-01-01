@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pre-Raid BiS Планировщик — WoW: Forever</title>
-<link rel="icon" type="image/x-icon" href="favicon/16.ico" sizes="16x16">
-<link rel="icon" type="image/x-icon" href="favicon/32.ico" sizes="32x32">
-<link rel="icon" type="image/x-icon" href="favicon/48.ico" sizes="48x48">
+<title>WoW Forever BiS — Планировщик</title>
+
+<link rel="icon" type="image/x-icon" href="16.ico" sizes="16x16">
+<link rel="icon" type="image/x-icon" href="32.ico" sizes="32x32">
+<link rel="icon" type="image/x-icon" href="48.ico" sizes="48x48">
+
 <link rel="stylesheet" href="css/style.css">
 <script>
   const whTooltips = {colorLinks: true, iconizeLinks: true, renameLinks: false};
@@ -19,8 +21,7 @@
   <div class="container">
     <div class="header-top">
       <div class="logo">
-        <img src="img/logo.png" alt="WoW: Forever" class="logo-img">
-        <span>Pre-Raid BiS</span>
+        <span>WoW Forever BiS</span>
       </div>
       <div class="header-controls">
         <label class="font-scale" title="Масштаб текста">
@@ -45,6 +46,10 @@
   <div class="class-sticky" id="classSticky">
     <div class="container">
       <div class="class-bar" id="classBar"></div>
+      <div class="mode-switch" id="modeSwitch">
+        <button class="mode-btn active" id="modePreRaid" data-mode="preraid">Pre-Raid</button>
+        <button class="mode-btn" id="modeRaid" data-mode="raid" disabled title="Скоро">Raid</button>
+      </div>
       <div class="spec-panel" id="specPanel">
         <div class="spec-bar" id="specBar"></div>
       </div>

@@ -254,6 +254,19 @@ const GearUI = (function () {
         }
     }
 
+    /* Переключатель Pre-Raid / Raid — пока только визуально, Raid неактивен */
+    function initModeSwitch() {
+        const pre = document.getElementById("modePreRaid");
+        const raid = document.getElementById("modeRaid");
+        if (!pre || !raid) return;
+
+        raid.disabled = true; /* Raid пока недоступен */
+
+        pre.onclick = () => {
+            /* Pre-Raid активен — ничего не делаем */
+        };
+    }
+
     function init() {
         loadProgress();
         loadActive();
@@ -261,6 +274,7 @@ const GearUI = (function () {
         renderSpecBar();
         renderTable();
         document.getElementById("resetBtn").onclick = resetCurrent;
+        initModeSwitch();
     }
 
     /* Экспорт проверки для party.js */
