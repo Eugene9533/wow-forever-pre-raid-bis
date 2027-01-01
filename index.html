@@ -85,8 +85,20 @@
         <h2>Совместный маршрут по подземельям</h2>
       </div>
       <div class="add-party" id="addPartyRow">
-        <select id="partyClassSelect"></select>
-        <select id="partySpecSelect"></select>
+        <div class="dropdown" id="partyClassDropdown">
+          <button class="dropdown-trigger" id="partyClassTrigger" type="button">
+            <span class="dropdown-value" id="partyClassValue">Друид</span>
+            <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="dropdown-list" id="partyClassList"></div>
+        </div>
+        <div class="dropdown" id="partySpecDropdown">
+          <button class="dropdown-trigger" id="partySpecTrigger" type="button">
+            <span class="dropdown-value" id="partySpecValue">Медведь (Танк)</span>
+            <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="dropdown-list" id="partySpecList"></div>
+        </div>
         <button class="btn" id="addPartyBtn">+ Добавить в группу</button>
       </div>
       <div class="party-list" id="partyList"></div>

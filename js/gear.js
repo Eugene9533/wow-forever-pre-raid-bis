@@ -7,6 +7,20 @@ const GearUI = (function () {
     let activeClass = "druid";
     let activeSpec = "bear";
 
+    /* Тёмные варианты цветов классов (для hover/active) */
+    const CLASS_DARK_COLORS = {
+        druid: "#C25E00",
+        warrior: "#96714A",
+        paladin: "#C25A86",
+        hunter: "#7FA84B",
+        rogue: "#C7BC33",
+        priest: "#BDBDBD",
+        shaman: "#0056A8",
+        mage: "#3E9FC4",
+        warlock: "#6B5B99",
+    };
+    window.CLASS_DARK_COLORS = CLASS_DARK_COLORS;
+
     function loadProgress() {
         try {
             progress = JSON.parse(localStorage.getItem(LS_PROGRESS)) || {};
@@ -58,6 +72,9 @@ const GearUI = (function () {
             btn.textContent = cls.name;
             btn.dataset.cls = clsKey;
             btn.style.background = cls.color;
+            btn.style.setProperty("--cls-color", cls.color);
+            btn.style.setProperty("--cls-color-dark", CLASS_DARK_COLORS[clsKey] || cls.color);
+            btn.dataset.baseColor = cls.color;
             btn.onclick = () => selectClass(clsKey);
             bar.appendChild(btn);
         });
@@ -120,7 +137,6 @@ const GearUI = (function () {
             cb.onchange = () => {
                 setDone(activeClass, activeSpec, slot.id, cb.checked);
                 tr.classList.toggle("done", cb.checked);
-                /* Перестроить роуты, если этот классоспек есть в группе */
                 if (typeof window.__onProgressChanged === "function") {
                     window.__onProgressChanged();
                 }
@@ -254,17 +270,12 @@ const GearUI = (function () {
         }
     }
 
-    /* Переключатель Pre-Raid / Raid — пока только визуально, Raid неактивен */
     function initModeSwitch() {
         const pre = document.getElementById("modePreRaid");
         const raid = document.getElementById("modeRaid");
         if (!pre || !raid) return;
-
-        raid.disabled = true; /* Raid пока недоступен */
-
-        pre.onclick = () => {
-            /* Pre-Raid активен — ничего не делаем */
-        };
+        raid.disabled = true;
+        pre.onclick = () => {};
     }
 
     function init() {
@@ -277,7 +288,6 @@ const GearUI = (function () {
         initModeSwitch();
     }
 
-    /* Экспорт проверки для party.js */
     window.__isSlotDone = function (cls, spec, slotId) {
         return isDone(cls, spec, slotId);
     };

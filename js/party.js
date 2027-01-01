@@ -5,6 +5,11 @@ const PartyUI = (function () {
 
     let party = [];
 
+    let selectedClass = "druid";
+    let selectedSpec = "bear";
+
+    let openDropdown = null;
+
     function loadParty() {
         try {
             const p = JSON.parse(localStorage.getItem(LS_PARTY));
@@ -27,7 +32,6 @@ const PartyUI = (function () {
         localStorage.setItem(LS_PARTY, JSON.stringify(party));
     }
 
-    /* Читаемый цвет текста на фоне класса */
     function readableTextOn(hex) {
         if (!hex) return "#1f1a24";
         const h = hex.replace("#", "");
@@ -38,46 +42,126 @@ const PartyUI = (function () {
         return lum > 0.55 ? "#1f1a24" : "#f7f4fb";
     }
 
-    /* Красим селект под выбранный класс (фон + читаемый текст) */
-    function styleSelect(sel, cls) {
-        if (!sel || !cls) return;
-        sel.style.background = cls.color;
-        sel.style.color = readableTextOn(cls.color);
-        sel.style.fontWeight = "700";
-        sel.style.borderColor = "rgba(0,0,0,0.2)";
+    function closeAllDropdowns() {
+        document.querySelectorAll(".dropdown").forEach((d) => d.classList.remove("open"));
+        openDropdown = null;
+    }
+    function openDropdownById(id) {
+        closeAllDropdowns();
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("open");
+        openDropdown = id;
+    }
+    function toggleDropdown(id) {
+        if (openDropdown === id) closeAllDropdowns();
+        else openDropdownById(id);
     }
 
-    function fillClassSelect() {
-        const sel = document.getElementById("partyClassSelect");
-        sel.innerHTML = "";
-        Object.entries(GEAR_DATA).forEach(([k, cls]) => {
-            const o = document.createElement("option");
-            o.value = k;
-            o.textContent = cls.name;
-            o.style.background = cls.color;
-            o.style.color = readableTextOn(cls.color);
-            sel.appendChild(o);
-        });
-        styleSelect(sel, GEAR_DATA[sel.value]);
-        fillSpecSelect();
+    function renderClassTrigger() {
+        const cls = GEAR_DATA[selectedClass];
+        const trigger = document.getElementById("partyClassTrigger");
+        const value = document.getElementById("partyClassValue");
+        if (!cls || !trigger || !value) return;
+        value.textContent = cls.name;
+        trigger.style.backgroundColor = cls.color;
+        trigger.style.color = readableTextOn(cls.color);
+        trigger.style.borderColor = "rgba(0,0,0,0.2)";
+        trigger.style.setProperty("--cls-color", cls.color);
+        trigger.style.setProperty(
+            "--cls-color-dark",
+            (window.CLASS_DARK_COLORS && window.CLASS_DARK_COLORS[selectedClass]) || cls.color,
+        );
     }
 
-    function fillSpecSelect() {
-        const clsKey = document.getElementById("partyClassSelect").value;
-        const cls = GEAR_DATA[clsKey];
-        const sel = document.getElementById("partySpecSelect");
-        sel.innerHTML = "";
-        Object.entries(cls.specs).forEach(([k, spec]) => {
-            const o = document.createElement("option");
-            o.value = k;
-            o.textContent = spec.name;
-            sel.appendChild(o);
+    function renderSpecTrigger() {
+        const cls = GEAR_DATA[selectedClass];
+        const spec = cls && cls.specs[selectedSpec];
+        const value = document.getElementById("partySpecValue");
+        if (!spec || !value) return;
+        value.textContent = spec.name;
+        /* триггер спека — стандартные цвета, инлайн ничего не ставим */
+    }
+
+    function renderClassList() {
+        const list = document.getElementById("partyClassList");
+        if (!list) return;
+        list.innerHTML = "";
+        Object.entries(GEAR_DATA).forEach(([key, cls]) => {
+            const item = document.createElement("div");
+            item.className = "dropdown-item" + (key === selectedClass ? " active" : "");
+            item.textContent = cls.name;
+            item.dataset.value = key;
+            item.style.backgroundColor = cls.color;
+            item.style.setProperty("--cls-color", cls.color);
+            item.style.setProperty(
+                "--cls-color-dark",
+                (window.CLASS_DARK_COLORS && window.CLASS_DARK_COLORS[key]) || cls.color,
+            );
+            item.onclick = (e) => {
+                e.stopPropagation();
+                selectedClass = key;
+                selectedSpec = Object.keys(GEAR_DATA[key].specs)[0];
+                renderClassTrigger();
+                renderSpecTrigger();
+                renderSpecList();
+                renderClassList();
+                closeAllDropdowns();
+            };
+            list.appendChild(item);
         });
-        /* сбрасываем возможную покраску селекта спека */
-        sel.style.background = "";
-        sel.style.color = "";
-        sel.style.fontWeight = "";
-        sel.style.borderColor = "";
+    }
+
+    function renderSpecList() {
+        const list = document.getElementById("partySpecList");
+        if (!list) return;
+        list.innerHTML = "";
+        const cls = GEAR_DATA[selectedClass];
+        if (!cls) return;
+        Object.entries(cls.specs).forEach(([key, spec]) => {
+            const item = document.createElement("div");
+            item.className = "dropdown-item spec-item" + (key === selectedSpec ? " active" : "");
+            item.textContent = spec.name;
+            item.dataset.value = key;
+            item.onclick = (e) => {
+                e.stopPropagation();
+                selectedSpec = key;
+                renderSpecTrigger();
+                renderSpecList();
+                closeAllDropdowns();
+            };
+            list.appendChild(item);
+        });
+    }
+
+    function initDropdowns() {
+        document.getElementById("partyClassTrigger").onclick = (e) => {
+            e.stopPropagation();
+            toggleDropdown("partyClassDropdown");
+        };
+        document.getElementById("partySpecTrigger").onclick = (e) => {
+            e.stopPropagation();
+            toggleDropdown("partySpecDropdown");
+        };
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".dropdown")) closeAllDropdowns();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeAllDropdowns();
+        });
+
+        renderClassTrigger();
+        renderSpecTrigger();
+        renderClassList();
+        renderSpecList();
+    }
+
+    function removePartyAt(idx) {
+        if (party.length <= 1) return;
+        party.splice(idx, 1);
+        saveParty();
+        renderParty();
+        renderRoutes();
     }
 
     function renderParty() {
@@ -90,25 +174,33 @@ const PartyUI = (function () {
             const chip = document.createElement("div");
             chip.className = "party-chip";
             chip.dataset.cls = entry.cls;
-            chip.style.background = cls.color;
+            chip.style.setProperty("--cls-color", cls.color);
+
+            const canRemove = party.length > 1;
+            chip.title = canRemove ? "Удалить" : "В группе должен остаться хотя бы один спек";
+            chip.classList.toggle("removable", canRemove);
+
+            const labels = document.createElement("span");
+            labels.className = "chip-labels";
 
             const label = document.createElement("span");
+            label.className = "chip-label";
             label.textContent = `${cls.name}: ${spec.name}`;
-            chip.appendChild(label);
+            labels.appendChild(label);
 
-            const rm = document.createElement("button");
-            rm.className = "remove";
-            rm.textContent = "×";
-            rm.title = party.length <= 1 ? "В группе должен остаться хотя бы один спек" : "Удалить";
-            if (party.length <= 1) rm.classList.add("disabled");
-            rm.onclick = () => {
-                if (party.length <= 1) return;
-                party.splice(idx, 1);
-                saveParty();
-                renderParty();
-                renderRoutes();
-            };
-            chip.appendChild(rm);
+            const delLabel = document.createElement("span");
+            delLabel.className = "chip-delete";
+            delLabel.textContent = "Удалить";
+            labels.appendChild(delLabel);
+
+            chip.appendChild(labels);
+
+            if (canRemove) {
+                chip.onclick = (e) => {
+                    e.stopPropagation();
+                    removePartyAt(idx);
+                };
+            }
 
             wrap.appendChild(chip);
         });
@@ -119,14 +211,11 @@ const PartyUI = (function () {
             alert("В группе уже максимум 5 человек.");
             return;
         }
-        const cls = document.getElementById("partyClassSelect").value;
-        const spec = document.getElementById("partySpecSelect").value;
-
-        if (party.some((p) => p.cls === cls && p.spec === spec)) {
+        if (party.some((p) => p.cls === selectedClass && p.spec === selectedSpec)) {
             alert("Этот классоспек уже в группе.");
             return;
         }
-        party.push({ cls, spec });
+        party.push({ cls: selectedClass, spec: selectedSpec });
         saveParty();
         renderParty();
         renderRoutes();
@@ -144,7 +233,6 @@ const PartyUI = (function () {
             const clsData = GEAR_DATA[cls];
             const specData = clsData.specs[spec];
             specData.slots.forEach((slot) => {
-                /* Пропускаем слоты, отмеченные как полученные */
                 const isDone =
                     typeof window.__isSlotDone === "function" ? window.__isSlotDone(cls, spec, slot.id) : false;
                 if (isDone) return;
@@ -177,7 +265,6 @@ const PartyUI = (function () {
         return map;
     }
 
-    /* Признак «дроп с босса/из подземелья», а не квест/крафт/аукцион/репутация */
     function isBossDrop(entry) {
         const src = (entry.source || "").toLowerCase();
         if (!src) return false;
@@ -357,19 +444,11 @@ const PartyUI = (function () {
 
     function init() {
         loadParty();
-        fillClassSelect();
-        document.getElementById("partyClassSelect").onchange = () => {
-            fillSpecSelect();
-            styleSelect(
-                document.getElementById("partyClassSelect"),
-                GEAR_DATA[document.getElementById("partyClassSelect").value],
-            );
-        };
+        initDropdowns();
         document.getElementById("addPartyBtn").onclick = addToParty;
         renderParty();
         renderRoutes();
 
-        /* Подписка на изменение прогресса: перерисовываем роуты */
         window.__onProgressChanged = renderRoutes;
     }
 

@@ -124,9 +124,12 @@ header#topBar .container {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background .2s;
+  transition: background-color .15s, color .15s, border-color .15s;
 }
-.theme-toggle:hover { background: var(--border); }
+.theme-toggle:hover {
+  background: var(--text);
+  color: var(--bg);
+}
 
 /* ---------- Масштаб: radio-пункты с буквами A ---------- */
 .font-scale {
@@ -161,13 +164,17 @@ header#topBar .container {
   color: var(--text);
   font-weight: 600;
   cursor: pointer;
-  transition: all .15s;
+  transition: background-color .15s, color .15s, border-color .15s;
   white-space: nowrap;
   user-select: none;
   min-width: 42px;
   height: 34px;
 }
-.font-scale-options label:hover { border-color: var(--accent); }
+.font-scale-options label:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
 .font-scale-options input[type="radio"]:checked + label {
   background: var(--accent);
   color: #fff;
@@ -204,11 +211,8 @@ header#topBar .container {
   font-size: 16px;
   transition: background .3s;
 }
-.class-sticky .container {
-  position: relative;
-}
+.class-sticky .container { position: relative; }
 
-/* Ряд кнопок классов + место справа под переключатель Pre-Raid/Raid */
 .class-bar {
   display: flex;
   flex-wrap: wrap;
@@ -238,12 +242,12 @@ header#topBar .container {
   padding: 6px 14px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all .15s;
+  transition: background-color .15s, color .15s, border-color .15s;
   white-space: nowrap;
 }
 .mode-btn:hover:not(:disabled) {
-  color: var(--text);
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--text);
+  color: var(--bg);
 }
 .mode-btn.active {
   background: var(--text);
@@ -254,10 +258,8 @@ header#topBar .container {
   opacity: .7;
   cursor: not-allowed;
 }
-[data-theme="dark"] .mode-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-}
 
+/* Кнопки классов */
 .class-btn {
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: var(--radius);
@@ -268,18 +270,40 @@ header#topBar .container {
   color: var(--chip-text) !important;
   text-shadow: none;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  transition: opacity .2s, transform .15s, box-shadow .2s;
+  transition: background-color .15s, color .15s, border-color .15s;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
-.class-btn:hover { transform: translateY(-1px); }
-.class-btn.active {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+.class-btn:hover,
+.class-btn:active,
+.class-btn:focus,
+.class-btn:focus-visible {
+  outline: none;
+  background-color: var(--cls-color-dark, #888) !important;
+  color: #fff !important;
+}
+.class-btn.active,
+.class-btn:hover.active,
+.class-btn:active.active,
+.class-btn:focus.active,
+.class-btn:focus-visible.active {
   outline: 2px solid var(--text);
   outline-offset: 2px;
+  background-color: var(--cls-color-dark, #888) !important;
+  color: #fff !important;
 }
 .class-btn[data-cls="priest"] {
   color: var(--chip-text) !important;
   text-shadow: none;
+}
+.class-btn[data-cls="priest"]:hover,
+.class-btn[data-cls="priest"]:active,
+.class-btn[data-cls="priest"]:focus,
+.class-btn[data-cls="priest"]:focus-visible,
+.class-btn[data-cls="priest"].active {
+  color: #fff !important;
 }
 
 .spec-panel { overflow: hidden; max-height: 0; transition: max-height .35s ease; margin-top: 0; }
@@ -289,9 +313,13 @@ header#topBar .container {
   background: var(--bg-soft); border: 1px solid var(--border);
   color: var(--text); border-radius: 999px;
   padding: 8px 16px; cursor: pointer; font-size: .86rem;
-  font-weight: 600; transition: all .2s;
+  font-weight: 600; transition: background-color .15s, color .15s, border-color .15s;
 }
-.spec-btn:hover { border-color: var(--accent); }
+.spec-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
 .spec-btn.active {
   background: var(--text);
   color: var(--bg);
@@ -311,9 +339,16 @@ h2 { font-size: 1.25rem; }
   background: var(--card); border: 1px solid var(--border);
   color: var(--text); border-radius: var(--radius);
   padding: 9px 16px; cursor: pointer; font-weight: 600;
-  font-size: .88rem; transition: all .2s;
+  font-size: .88rem; transition: background-color .15s, color .15s, border-color .15s;
 }
-.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.btn-danger {
+  transition: background-color .15s, color .15s, border-color .15s;
+}
 .btn-danger:hover { border-color: #c96b6b; color: #c96b6b; }
 
 /* ---------- Таблица ---------- */
@@ -388,14 +423,139 @@ body.route-joined #route-section .party-sticky + .container {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   margin-bottom: 14px;
 }
-.add-party select {
-  padding: 9px 12px; border-radius: var(--radius);
-  border: 1px solid var(--border); background: var(--card);
-  color: var(--text); font-size: .88rem; font-weight: 600;
-  cursor: pointer;
-}
 .add-party .btn { padding: 9px 18px; }
 
+/* ---------- Кастомный дропдаун ---------- */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  min-width: 160px;
+  user-select: none;
+}
+
+/* Триггер класса — цвет класса + читаемый текст */
+#partyClassTrigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--cls-color, var(--card));
+  color: var(--chip-text);
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#partyClassTrigger:hover {
+  background-color: var(--cls-color-dark, var(--text)) !important;
+  color: #fff !important;
+}
+
+/* Триггер спека — ВСЕГДА стандартный (карточный фон и обычный текст),
+   без цветов класса */
+#partySpecTrigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#partySpecTrigger:hover {
+  background-color: var(--text) !important;
+  color: var(--bg) !important;
+  border-color: var(--text) !important;
+}
+
+.dropdown-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dropdown-arrow {
+  font-size: .8rem;
+  opacity: .8;
+}
+
+.dropdown-list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  min-width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0;
+  z-index: 60;
+  display: none;
+  overflow: visible;
+  scrollbar-width: none;
+}
+.dropdown-list::-webkit-scrollbar { display: none; }
+.dropdown.open .dropdown-list { display: block; }
+
+.dropdown-item {
+  padding: 8px 12px;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--chip-text) !important;
+  background-color: var(--cls-color, #888);
+  transition: background-color .15s, color .15s;
+}
+.dropdown-item:hover,
+.dropdown-item.active {
+  background-color: var(--cls-color-dark, #888) !important;
+  color: #fff !important;
+}
+.dropdown-item.active {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.dropdown-item:first-child {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.dropdown-item:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Список спеков — ВСЕГДА стандартный (карточный фон, обычный текст),
+   hover/active — инверсия var(--text)/var(--bg) как у .spec-btn */
+#partySpecList .dropdown-item.spec-item {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+}
+#partySpecList .dropdown-item.spec-item:hover {
+  background-color: var(--text) !important;
+  color: var(--bg) !important;
+}
+#partySpecList .dropdown-item.spec-item.active {
+  background-color: var(--text) !important;
+  color: var(--bg) !important;
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* ---------- Чипы пати ---------- */
 .party-list {
   display: flex; flex-wrap: wrap; gap: 10px;
   background: var(--card); border-radius: var(--radius);
@@ -404,28 +564,48 @@ body.route-joined #route-section .party-sticky + .container {
 }
 
 .party-chip {
-  display: flex; align-items: center; gap: 8px;
-  border-radius: 999px; padding: 6px 8px 6px 14px;
-  font-size: .84rem; font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  font-size: .84rem;
+  font-weight: 700;
+  background-color: var(--cls-color, #888);
   color: var(--chip-text) !important;
   text-shadow: none;
   border: 1px solid rgba(0, 0, 0, 0.12);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+  position: relative;
 }
+.party-chip .chip-labels {
+  display: inline-grid;
+}
+.party-chip .chip-label,
+.party-chip .chip-delete {
+  grid-area: 1 / 1;
+  text-align: center;
+  white-space: nowrap;
+  transition: opacity .15s;
+}
+.party-chip .chip-delete {
+  opacity: 0;
+  color: inherit;
+}
+.party-chip.removable:hover {
+  background-color: var(--card) !important;
+  color: #c96b6b !important;
+  border-color: #c96b6b;
+}
+.party-chip.removable:hover .chip-label { opacity: 0; }
+.party-chip.removable:hover .chip-delete { opacity: 1; }
+.party-chip:not(.removable) { cursor: not-allowed; }
 .party-chip[data-cls="priest"] {
   color: var(--chip-text) !important;
   text-shadow: none;
 }
-.party-chip .remove {
-  background: rgba(0, 0, 0, 0.14);
-  border: none;
-  color: var(--chip-text);
-  width: 22px; height: 22px; border-radius: 50%;
-  cursor: pointer; font-size: .9rem; line-height: 1;
-  display: flex; align-items: center; justify-content: center;
-}
-.party-chip .remove:hover { background: rgba(0, 0, 0, 0.26); }
-.party-chip .remove.disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
 
 .route-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -492,4 +672,5 @@ body.route-joined #route-section .party-sticky + .container {
     transform: none;
     margin-top: 8px;
   }
+  .dropdown { min-width: 130px; }
 }
